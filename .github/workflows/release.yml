@@ -1,0 +1,26 @@
+# A release, on pushing a vX.Y.Z tag on main (the tests ran on its pull
+# request and push, test.yml): the GitHub release of the tag with notes
+# generated from the merged pull requests. Sites take the storage by its
+# tag:
+#   app module add github.com/kosatka-cms/kosatka-storage-azure@vX.Y.Z
+# Their update check reads the notes: a "## Security" heading in them
+# marks a security release - add it to the notes (gh release edit)
+# before announcing one.
+name: release
+
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes

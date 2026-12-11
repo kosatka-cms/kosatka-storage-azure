@@ -60,6 +60,15 @@ go test ./...                      # the unit tests
 ./scripts/test_integration.sh      # and the tests on Azurite (Docker)
 ```
 
+## Releases
+
+Each `vX.Y.Z` tag on main publishes a
+[GitHub release](../../releases) with notes from the merged pull
+requests (`.github/workflows/release.yml`). A site with the storage sees
+a newer release on its status report; a release fixing a security issue
+has a `## Security` section in its notes, and sites mark it as a
+security update.
+
 ## License
 
 [MIT](LICENSE)
